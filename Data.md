@@ -54,6 +54,13 @@ inline
 var postList = db.Select<Post>("SELECT TOP 5 * FROM Posts ORDER BY Id DESC");
 ```
 
+cache
+```
+var post = db
+   .Cache(key)
+   .SelectOne<Post>("SELECT TOP 1 * FROM Posts");
+```
+
 Tent assumes 
 * Microsoft SQL Server is the database
 * Id column is named "Id" for crud
